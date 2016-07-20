@@ -271,3 +271,40 @@ Sample response:
     ]
 }
 ```
+
+## Institutions
+
+These were originally transcribed from archival records, and then lightly normalized and disambiguated.
+
+### List: ``/rest/institutions/``
+
+The following GET parameters are available:
+
+| Parameter            | Default | Description                                                             |
+| :------------------- | :------ | :---------------------------------------------------------------------- |
+| ``name``             | null    | Return only results whose name contains (case-insensitive) this string. |
+
+### Details: ``/rest/institutions/[id]/``
+
+Sample response:
+
+```json
+{
+    "name": "College Misericordia",
+    "url": "http://mbl-history.herokuapp.com/rest/institutions/10/",
+    "affiliates": [
+        {
+            "last_name": "Hage",
+            "first_name": "Brenda",
+            "url": "http://mbl-history.herokuapp.com/rest/people/36744/",
+            "positions": [
+                {
+                    "position": "",
+                    "year": 2005
+                }
+            ]
+        }
+    ],
+    "number_of_affiliates": 1
+}
+```
