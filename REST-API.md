@@ -36,3 +36,87 @@ The following GET parameters are available:
 | ``occurred_from``    | null    | Positive integer. Return course groups with constituent courses on or after this year. |
 | ``occurred_through`` | null    | Positive integer. Return course groups with constituent courses on or before this year.|
 
+### Details: ``/rest/coursegroups/[id]/``
+
+Sample response:
+
+```json
+{
+    "name": "Science Journalism Program",
+    "url": "http://mbl-history.herokuapp.com/rest/coursegroups/6/",
+    "number_of_courses": 3,
+    "courses": [
+        {
+            "name": "Science Journalism Program 2003",
+            "url": "http://mbl-history.herokuapp.com/rest/courses/444/",
+            "number_of_attendees": 104,
+            "year": 2003
+        },
+        {
+            "name": "Science Journalism Program 2004",
+            "url": "http://mbl-history.herokuapp.com/rest/courses/447/",
+            "number_of_attendees": 88,
+            "year": 2004
+        },
+        {
+            "name": "Science Journalism Program 2002",
+            "url": "http://mbl-history.herokuapp.com/rest/courses/515/",
+            "number_of_attendees": 104,
+            "year": 2002
+        }
+    ]
+}
+```
+
+## Courses
+
+A course is a single event that occurred at the MBL in a particular year. Usually (but not always) courses will have one or more instructors, and usually (but not always) one or more students/other participants.
+
+### List: ``/rest/courses/``
+
+The following GET parameters are available:
+
+| Parameter            | Default | Description                                                             |
+| :------------------- | :------ | :---------------------------------------------------------------------- |
+| ``name``             | null    | Return only results whose name contains (case-insensitive) this string. |
+| ``occurred_from``    | null    | Positive integer. Return courses that occurred in or after this year.   |
+| ``occurred_through`` | null    | Positive integer. Return courses that occurred in or before this year.  |
+
+### Details: ``/rest/courses/[id]/``
+
+Sample response:
+
+```json
+{
+    "name": "Embryology 1919",
+    "url": "http://mbl-history.herokuapp.com/rest/courses/1/",
+    "is_part_of": [
+        {
+            "name": "Embryology",
+            "url": "http://mbl-history.herokuapp.com/rest/coursegroups/36/",
+            "number_of_courses": 144
+        }
+    ],
+    "attendees": [
+        {
+            "last_name": "Kreidel",
+            "first_name": "George A",
+            "url": "http://mbl-history.herokuapp.com/rest/people/290/",
+            "role": [
+                "Student"
+            ]
+        },
+        ...
+        {
+            "last_name": "Heizer",
+            "first_name": "Helen S",
+            "url": "http://mbl-history.herokuapp.com/rest/people/39444/",
+            "role": [
+                "Student"
+            ]
+        }
+    ],
+    "number_of_attendees": 152,
+    "year": 1919
+}
+```
