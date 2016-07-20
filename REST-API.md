@@ -308,3 +308,51 @@ Sample response:
     "number_of_affiliates": 1
 }
 ```
+
+## Locations
+
+These were originally transcribed from archival records, and then lightly normalized and disambiguated.
+
+### List: ``/rest/locations/``
+
+Sample result:
+
+```json
+{
+    "name": "chile",
+    "url": "http://mbl-history.herokuapp.com/rest/locations/4/",
+    "number_of_denizens": 19
+}
+```
+
+### Details: ``/rest/locations/[id]/``
+
+Sample response:
+
+```json
+{
+    "name": "chile",
+    "url": "http://mbl-history.herokuapp.com/rest/locations/4/",
+    "denizens": [
+        {
+            "first_name": "Miguel",
+            "last_name": "Concha",
+            "url": "http://mbl-history.herokuapp.com/rest/people/348/",
+            "year": [
+                1998
+            ]
+        },
+        ...
+        {
+            "first_name": "Ramon",
+            "last_name": "Latorre",
+            "url": "http://mbl-history.herokuapp.com/rest/people/37584/",
+            "year": [
+                1989,
+                1990
+            ]
+        }
+    ],
+    "number_of_denizens": 19
+}
+```
