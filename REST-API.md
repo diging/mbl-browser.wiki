@@ -120,3 +120,154 @@ Sample response:
     "year": 1919
 }
 ```
+
+## People
+
+The original data source for **Person** records were names as they appeared in archival records, which were manually transcribed. Subsequently, these names were lightly normalized to resolve minor typographic errors, and then we gently matched and merged some names based on common spelling variations and institutional affiliations.
+
+### List: ``/rest/people/``
+
+The following GET parameters are available:
+
+| Parameter            | Default | Description                                                             |
+| :------------------- | :------ | :---------------------------------------------------------------------- |
+| ``last_name``             | null    | Return only results whose last name contains (case-insensitive) this string. |
+| ``first_name``             | null    | Return only results whose first name contains (case-insensitive) this string. |
+| ``affiliation``    | null    | Return only results who have an affiliation whose name contains this value.   |
+| ``location`` | null    | Return only results who have a location whose name contains this value.   |
+| ``is_investigator`` | null    | ``true`` or ``false``. Return only results who were investigators.  |
+
+### Details: ``/rest/people/[id]/``
+
+Sample response:
+
+```json
+{
+    "last_name": "Anderson",
+    "first_name": "Everett",
+    "url": "http://mbl-history.herokuapp.com/rest/people/19336/",
+    "number_of_courses": 7,
+    "is_investigator": true,
+    "number_of_affiliations": 6,
+    "affiliations": [
+        {
+            "name": "University Of Massachusetts",
+            "url": "http://mbl-history.herokuapp.com/rest/institutions/37/",
+            "positions": [
+                {
+                    "position": "Professor Of Zoology",
+                    "year": 1964
+                },
+                ...
+                {
+                    "position": "Professor Of Zoology",
+                    "year": 1971
+                }
+            ]
+        },
+        {
+            "name": "Laboratory Of Human Reproduction Harvard University Medical School",
+            "url": "http://mbl-history.herokuapp.com/rest/institutions/404/",
+            "positions": [
+                {
+                    "position": "Professor Of Anatomy And Associate Director",
+                    "year": 1978
+                }
+            ]
+        },
+        {
+            "name": "Harvard Medical School",
+            "url": "http://mbl-history.herokuapp.com/rest/institutions/622/",
+            "positions": [
+                {
+                    "position": "Professor Of Anatomy",
+                    "year": 1972
+                },
+                {
+                    "position": "Professor Of Anatomy",
+                    "year": 1973
+                },
+                ...
+                {
+                    "position": "",
+                    "year": 2000
+                }
+            ]
+        },
+        {
+            "name": "Fisk University",
+            "url": "http://mbl-history.herokuapp.com/rest/institutions/755/",
+            "positions": [
+                {
+                    "position": "Graduate Student",
+                    "year": 1950
+                }
+            ]
+        },
+        {
+            "name": "Harvard University",
+            "url": "http://mbl-history.herokuapp.com/rest/institutions/837/",
+            "positions": [
+                {
+                    "position": "",
+                    "year": 1973
+                },
+                {
+                    "position": "",
+                    "year": 1977
+                }
+            ]
+        },
+        {
+            "name": "Laboratory Of Human Reproduction And Reproductive Biology Harvard University Medical School",
+            "url": "http://mbl-history.herokuapp.com/rest/institutions/6837/",
+            "positions": [
+                {
+                    "position": "Professor Of Anatomy And Associate Director",
+                    "year": 1977
+                }
+            ]
+        }
+    ],
+    "courses": [
+        {
+            "name": "Developmental Biology 1977",
+            "url": "http://mbl-history.herokuapp.com/rest/courses/524/",
+            "role": [
+                "Special Lecturer"
+            ]
+        },
+        ...
+        {
+            "name": "Zoology 1950",
+            "url": "http://mbl-history.herokuapp.com/rest/courses/981/",
+            "role": [
+                "Student"
+            ]
+        }
+    ],
+    "locations": [
+        {
+            "name": "amherst",
+            "url": "http://mbl-history.herokuapp.com/rest/locations/64/",
+            "year": [
+                1968,
+                1969
+            ]
+        }
+    ],
+    "investigation": [
+        {
+            "subject": "",
+            "role": "Independent",
+            "year": 1964
+        },
+        ...
+        {
+            "subject": "",
+            "role": "Library Readers",
+            "year": 2000
+        }
+    ]
+}
+```
